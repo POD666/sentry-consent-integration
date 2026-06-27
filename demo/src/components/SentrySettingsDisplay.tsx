@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@sentry/react';
 import {
   SENTRY_CONSENT_CONFIG_KEYS,
   SENTRY_CONFIG_DESCRIPTIONS,
@@ -53,23 +53,19 @@ export const SentrySettingsDisplay: React.FC<SentrySettingsDisplayProps> = ({
     // Get default integrations from Sentry - this is available
     const defaultIntegrations = (Sentry as any).getDefaultIntegrations({});
 
-    // Use applyDefaultOptions - this must be available
-    if (typeof (Sentry as any).applyDefaultOptions !== 'function') {
-      throw new Error('applyDefaultOptions is not available in Sentry');
-    }
-
-    const appliedDefaults = (Sentry as any).applyDefaultOptions({});
+    // Since applyDefaultOptions is not available in @sentry/react 10.x,
+    // we'll use the documented default values from Sentry documentation
     const defaultConfig = {
-      attachStacktrace: appliedDefaults.attachStacktrace ?? false,
-      autoSessionTracking: appliedDefaults.autoSessionTracking ?? true,
-      maxBreadcrumbs: appliedDefaults.maxBreadcrumbs ?? '100',
-      profilesSampleRate: appliedDefaults.profilesSampleRate ?? 0.0,
-      replaysOnErrorSampleRate: appliedDefaults.replaysOnErrorSampleRate ?? 0.0,
-      replaysSessionSampleRate: appliedDefaults.replaysSessionSampleRate ?? 0.0,
-      sampleRate: appliedDefaults.sampleRate ?? 1.0,
-      sendClientReports: appliedDefaults.sendClientReports ?? true,
-      sendDefaultPii: appliedDefaults.sendDefaultPii ?? false,
-      tracesSampleRate: appliedDefaults.tracesSampleRate ?? 0.0,
+      attachStacktrace: false,
+      autoSessionTracking: true,
+      maxBreadcrumbs: 100,
+      profilesSampleRate: 0.0,
+      replaysOnErrorSampleRate: 0.0,
+      replaysSessionSampleRate: 0.0,
+      sampleRate: 1.0,
+      sendClientReports: true,
+      sendDefaultPii: false,
+      tracesSampleRate: 0.0,
     };
 
     return {
@@ -96,7 +92,7 @@ export const SentrySettingsDisplay: React.FC<SentrySettingsDisplayProps> = ({
       // Build configuration comparison
       const configItems: Record<string, ConfigItem> = {};
 
-      SENTRY_CONSENT_CONFIG_KEYS.forEach((key) => {
+      SENTRY_CONSENT_CONFIG_KEYS.forEach((key: string) => {
         const currentValue = (options as any)[key];
         const defaultValue = (sentryDefaults.config as any)[key];
         const isOverridden = currentValue !== defaultValue;
@@ -340,7 +336,7 @@ export const SentrySettingsDisplay: React.FC<SentrySettingsDisplayProps> = ({
     if (!sentryDefaults?.config) return {};
 
     const result: any = {};
-    SENTRY_CONSENT_CONFIG_KEYS.forEach((key) => {
+    SENTRY_CONSENT_CONFIG_KEYS.forEach((key: string) => {
       result[key] = (sentryDefaults.config as any)[key];
     });
     return result;

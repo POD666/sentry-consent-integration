@@ -1,13 +1,11 @@
 import React from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@sentry/react';
 
 interface SentryToolboxProps {
   className?: string;
 }
 
-export const SentryToolbox: React.FC<SentryToolboxProps> = ({
-  className = '',
-}) => {
+export default function SentryToolbox({ className = '' }: SentryToolboxProps) {
   const testError = () => {
     try {
       throw new Error('This is a test error from the demo ' + Math.random());
@@ -65,4 +63,4 @@ export const SentryToolbox: React.FC<SentryToolboxProps> = ({
       </div>
     </div>
   );
-};
+}

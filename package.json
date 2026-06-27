@@ -47,13 +47,13 @@
   },
   "homepage": "https://github.com/imviidx/sentry-consent-integration#readme",
   "dependencies": {
-    "@sentry/browser": "^8.29.0",
-    "@sentry/core": "^8.29.0",
-    "@sentry/types": "^8.29.0"
+    "@sentry/browser": "^7.100.0",
+    "@sentry/core": "^7.100.0",
+    "@sentry/types": "^7.100.0"
   },
   "devDependencies": {
-    "@types/node": "^24.3.0",
-    "typescript": "^5.9.2",
+    "@types/node": "^24.3.1",
+    "typescript": "^5.5.4",
     "np": "^10.2.0"
   }
 }

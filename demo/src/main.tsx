@@ -1,7 +1,8 @@
-import ReactDOM from 'react-dom/client';
-import { App } from './components/App';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
 import './style.css';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@sentry/react';
+import App from './components/App';
 import { sentryConsentIntegration } from '../../src/index';
 import { zaraz } from 'zaraz-ts';
 import { purposeMapping, initFakeZarazShort } from './fake-zaraz.js';
@@ -26,6 +27,9 @@ Sentry.init({
   },
 
   integrations: [
+    // Browser tracing for React apps
+    Sentry.browserTracingIntegration(),
+
     // Configure Session Replay with privacy-safe defaults BEFORE the consent integration
     Sentry.replayIntegration({
       maskAllText: true, // Privacy-safe: mask all text content
@@ -62,5 +66,9 @@ Sentry.init({
   },
 });
 
-const root = ReactDOM.createRoot(document.getElementById('root')!);
-root.render(<App />);
+const root = createRoot(document.getElementById('root')!);
+root.render(
+  <Sentry.ErrorBoundary fallback={<div>Something went wrong</div>} showDialog>
+    <App />
+  </Sentry.ErrorBoundary>
+);
